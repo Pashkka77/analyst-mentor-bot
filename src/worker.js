@@ -1,0 +1,3 @@
+import {Store} from './store.js';
+import {Telegram,handle} from './telegram.js';
+export default {async fetch(request,env){const url=new URL(request.url);if(request.method==='GET'&&url.pathname==='/health')return Response.json({status:'ok'});if(request.method!=='POST'||url.pathname!=='/telegram')return new Response('Not found',{status:404});if(!env.WEBHOOK_SECRET||request.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET)return new Response('Forbidden',{status:403});try{const update=await request.json();await handle(update,new Store(env.DB),new Telegram(env.BOT_TOKEN),env.AUTHOR_URL);return new Response('OK');}catch{return new Response('Retry later',{status:500});}}};

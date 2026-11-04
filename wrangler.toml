@@ -1,0 +1,11 @@
+name = "analyst-mentor-bot"
+main = "src/worker.js"
+compatibility_date = "2026-11-04"
+
+[vars]
+AUTHOR_URL = "https://github.com/Pashkka77"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "analyst-mentor-bot"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
