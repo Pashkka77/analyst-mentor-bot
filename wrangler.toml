@@ -8,4 +8,4 @@ AUTHOR_URL = "https://github.com/Pashkka77"
 [[d1_databases]]
 binding = "DB"
 database_name = "analyst-mentor-bot"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "609d0122-3cfc-4bc1-a29a-bc8da2cceb35"
